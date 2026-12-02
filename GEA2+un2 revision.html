@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A2 Quest – Vocabulary & Grammar</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#ffe9f3;--bg2:#e3f0ff;--card:#fff;--ink:#2b2350;--mut:#6d6a8c;--pri:#7c4dff;--acc:#ff5c8a;--ok:#1fc98a;--bad:#ff4d4d;--yel:#ffc928;--line:#e5defa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1c1440;--bg2:#10244d;--card:#27205a;--ink:#f4f1ff;--mut:#b4acdf;--line:#3d3480;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#1c1440;--bg2:#10244d;--card:#27205a;--ink:#f4f1ff;--mut:#b4acdf;--line:#3d3480;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h1{margin:0;font-size:1.7rem;background:linear-gradient(90deg,var(--pri),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:600;font-size:.95rem}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yel),var(--acc));transition:width .4s}
+.tabs,.topics{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font-family:inherit;cursor:pointer}
+.tab{flex:1;padding:12px;font-size:1.15rem;font-weight:700;border:0;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.tab.on{background:var(--pri);color:#fff;box-shadow:0 4px 0 #4b2bb8}
+.tp{padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-weight:600}
+.tp.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 6px 0 var(--line)}
+.card h2{margin:0 0 8px;font-size:1.25rem}
+.step{display:inline-block;background:var(--yel);color:#3a2b00;border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:700;margin-bottom:6px}
+.rem{border-color:var(--pri)}
+.rem p,.rem li{line-height:1.5;margin:6px 0}
+.rem b{color:var(--acc)}
+.ex{background:var(--bg1);border-radius:12px;padding:8px 12px;margin:8px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.tile{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:8px 4px;color:var(--ink);font-weight:600;font-size:.95rem;transition:transform .15s}
+.tile:hover{transform:translateY(-3px) rotate(-2deg)}
+.tile span{display:block;font-size:2.4rem}
+.big{font-size:3rem;text-align:center}
+.q{padding:10px 0;border-top:2px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.qt{font-size:1.08rem;margin-bottom:8px;line-height:1.4}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.q:not(:has(.big)) .opts{justify-content:flex-start}
+.o{padding:9px 14px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:13px;font-size:1rem;font-weight:600}
+.o:hover:not(:disabled){border-color:var(--pri)}
+.o.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.o.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.ty{display:flex;gap:8px}
+.ty input{flex:1;min-width:0;padding:9px 12px;border:2px solid var(--line);border-radius:13px;font:inherit;font-size:1rem;background:var(--bg2);color:var(--ink)}
+.ty input.ok{border-color:var(--ok);background:var(--ok);color:#fff}
+.ty input.bad{border-color:var(--bad);animation:shake .4s}
+.go{padding:9px 16px;border:0;border-radius:13px;background:var(--pri);color:#fff;font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.bank span{background:var(--yel);color:#3a2b00;border-radius:10px;padding:3px 10px;font-weight:600}
+.prog{float:right;font-weight:700;color:var(--ok)}
+.pool,.ans{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:8px;border-radius:14px;margin-bottom:8px}
+.pool{background:var(--bg2)}
+.ans{border:2px dashed var(--pri)}
+.hint{color:var(--mut);font-size:.9rem}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(0);z-index:50;text-align:center;pointer-events:none;background:var(--card);border:3px solid var(--acc);border-radius:26px;padding:16px 26px;box-shadow:0 10px 40px #0005;transition:transform .25s}
+#toast.show{transform:translate(-50%,-50%) scale(1)}
+#toast .e{font-size:4rem;animation:bounce .6s infinite alternate}
+#toast .m{font-size:1.4rem;font-weight:700}
+@keyframes bounce{to{transform:translateY(-12px) rotate(8deg)}}
+.cf{position:fixed;top:-30px;font-size:1.8rem;z-index:49;pointer-events:none;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.matchgrid>div{display:grid;gap:8px}.puzzle{width:100%;min-height:44px}.selected{outline:3px solid var(--pri)}#reviewBtn{margin:0 0 12px}.go,.o,.tp,.tile{min-height:44px;touch-action:manipulation}.o:disabled{opacity:.9}.ty input{width:100%;font-size:16px}.ty{align-items:stretch}.go:disabled{opacity:.6} @media(max-width:600px){.wrap{padding:10px}.card{padding:12px;border-radius:16px}.tab{font-size:1rem}.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tile{overflow-wrap:anywhere;font-size:.86rem}.tile span{font-size:1.9rem}.opts{gap:6px}.o{padding:8px 10px}.topics{gap:6px}.tp{font-size:.85rem;padding:7px 10px}.qt{font-size:1rem}.ty .go{padding:8px 12px}#toast{max-width:90vw}.stats{gap:4px}.pill{padding:4px 8px}h1{font-size:1.4rem}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lifeorder{display:grid;gap:7px;margin:12px 0}.lifeitem{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--bg2);border:2px solid var(--line);border-radius:13px;cursor:grab}.lifeitem span{flex:1;min-width:0;overflow-wrap:anywhere}.move{min-width:44px;padding:6px;flex-shrink:0}.answerhint{color:var(--ink);font-weight:600;margin-top:6px;overflow-wrap:anywhere}.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.tp{white-space:normal;overflow-wrap:anywhere} @media(max-width:400px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.lifeitem{font-size:.92rem}}
+</style></head><body><div class="wrap">
+<header><h1>🎮 A2 Quest</h1><div class="stats"><span class="pill" id="lv">Level 1</span><span class="pill">⭐ <b id="xp">0</b> XP</span><span class="pill">🔥 <b id="st">0</b></span></div></header>
+<div class="bar"><i id="bar"></i></div>
+
+<button class="go" id="reviewBtn" onclick="showReview()">🔁 Повторить ошибки (0)</button><div class="topics" id="topics"></div><div id="main"></div>
+<div id="toast"><div class="e"></div><div class="m"></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.?!]+$/,"");
+let xp=0,streak=0,sec="v",cur=0;
+function say(w){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang="en-GB";speechSynthesis.speak(u)}catch(e){}}
+const tiles=a=>'<div class="tiles">'+a.map(([e,w])=>`<button class="tile" onclick="say('${w}')"><span>${e}</span>${w}</button>`).join("")+"</div>";
+const pic=(a,n)=>()=>sh(a).slice(0,n||a.length).map(([e,w])=>({q:`<div class="big">${e}</div>`,o:sh([w,...sh(a.filter(x=>x[1]!==w)).slice(0,3).map(x=>x[1])]),a:w}));
+const spell=(a,n)=>()=>sh(a).slice(0,n).map(([e,w])=>({q:`<div class="big">${e}</div>`,a:[w]}));
+const OBJ=[["♟️","board game"],["🍾","bottle"],["🧮","calculator"],["🎸","musical instrument"],["📄","paper"],["📏","ruler"],["🧦","socks"],["🕶️","sunglasses"],["🪥","toothbrush"]];
+const ANC=[["🪮","comb"],["🔑","key"],["✂️","scissors"],["📅","calendar"],["🍬","chewing gum"],["🍴","knife and fork"],["🥄","spoon"],["🎲","dice"],["⏰","alarm clock"],["🪞","mirror"],["👛","purse"],["⛑️","helmet"]];
+const LIFE=[["👶","be born"],["🪦","die"],["💼","get a job"],["💍","get married"],["🎓","go to university"],["👨‍👩‍👧","have children"],["🎒","leave school"],["🏖️","retire"],["🏫","start school"],["🏢","start work"]];
+const mc=(rows,opts)=>()=>rows.map(([q,a])=>({q,a,o:typeof opts==='function'?opts(a):opts}));
+const ty=rows=>()=>rows.map(([q,...a])=>({q,a}));
+const rules=rows=>()=>rows.map(([q,a,...o])=>({q,a,o:sh([a,...o])}));
+const ALL=[...OBJ,...ANC];
+const T=[
+{s:"v",i:"🧸",n:"Everyday & ancient objects",r:()=>"<p>Нажми на карточку, чтобы услышать слово.</p>"+tiles(ALL),k:[{t:"What is it?",m:"mc",f:pic(ALL)},{t:"Spell it!",m:"ty",f:spell(ALL,12)}]},
+{s:"v",i:"🎂",n:"Life events",r:()=>"<p>Вспомни фразы. Нажми на карточку, чтобы услышать её.</p>"+tiles(LIFE),k:[{t:"Match the pictures and phrases",m:"match",pictures:true,f:()=>sh(LIFE)},{t:"Gap fill",m:"mc",f:()=>[
+["My little sister ___ in 2018.","was born","started school","got married"],
+["At five, children usually ___.","start school","leave school","start work"],
+["It's my last day at school. I'm going to ___.","leave school","start school","retire"],
+["I want to study medicine, so I plan to ___.","go to university","get married","retire"],
+["I need money. I want to ___.","get a job","have children","leave school"],
+["I have a new job. On Monday I will ___.","start work","get married","start school"],
+["Their wedding is in June. They are going to ___.","get married","retire","start work"],
+["They want to be parents. They hope to ___.","have children","get a job","leave school"],
+["My grandad wants to stop working and ___.","retire","start work","go to university"],
+["People grow old and one day ___.","die","get married","start school"]].map(([q,a,...o])=>({q,a,o:sh([a,...o])}))}]},
+{s:"g",i:"📜",n:"was / were",r:()=>`<p>Прошедшая форма <b>to be</b>:</p><div class="ex">I / he / she / it → <b>was</b><br>you / we / they → <b>were</b></div><p>Отрицание: wasn’t / weren’t. В вопросе ставим was / were перед подлежащим.</p><div class="ex">There <b>was</b> a shop. (один предмет)<br>There <b>were</b> two shops. (несколько предметов)</div>`,k:[{t:"Rules check",m:"mc",f:rules([["С I / he / she / it используем…","was","were"],["С you / we / they используем…","were","was"],["Для отрицания добавляем…","not","did"],["В вопросе was / were стоит…","перед подлежащим","после подлежащего"]])},{t:"Choose the correct form",m:"mc",f:mc([["The museum ___ very busy yesterday.","was"],["My friends ___ at home last night.","were"],["___ the film interesting?","was"],["The café ___ open yesterday. (−)","wasn’t"],["The children ___ tired. (−)","weren’t"],["There ___ a clock on the wall.","was"],["There ___ three books on the desk.","were"]],["was","were","wasn’t","weren’t"])},{t:"Write was or were",m:"ty",f:ty([["There ___ a mirror in the room.","was"],["There ___ five people at the party.","were"],["My parents ___ at the cinema.","were"],["I ___ happy yesterday.","was"],["___ there a shop near your house?","was"],["___ there any chairs in the kitchen?","were"]])}]},
+{s:"g",i:"💪",n:"can / could",r:()=>`<p><b>can / can’t</b> — умею / могу сейчас; <b>could / couldn’t</b> — умел / мог в прошлом.</p><div class="ex">I can swim now.<br>I could swim when I was six.<br>I couldn’t read at three.<br>Could you ride a bike?</div><p>После can / could — глагол без to. В вопросах и отрицаниях did не нужен.</p>`,k:[{t:"Rules check",m:"mc",f:rules([["Для способности в прошлом используем…","could","can"],["Нужно ли did в вопросе с could?","нет","да"],["После could глагол идёт…","без to","с to"]])},{t:"Choose can or could",m:"mc",f:mc([["I ___ swim now.","can"],["When I was five, I ___ ride a bike.","could"],["My sister ___ speak English now.","can"],["Grandad ___ run fast when he was young.","could"],["Today we ___ use the internet at school.","can"],["Last year she ___ play three songs on the guitar.","could"]],["can","could"])},{t:"Choose the correct form",m:"mc",f:mc([["At two, I ___ read. (−)","couldn’t"],["I ___ come today. I am ill. (−)","can’t"],["In Ancient Rome there were gyms, so people ___ do exercise.","could"],["There was a big stadium, where people ___ watch chariot races.","could"]],["can","can’t","could","couldn’t"])}]},
+{s:"g",i:"⏪",n:"Past simple",r:()=>`<p>Правильные глаголы: <b>verb + -ed</b> (played, studied). Неправильные: особая форма (go → went).</p><p>Отрицание: <b>didn’t + глагол</b> в начальной форме. Вопрос: <b>Did + подлежащее + глагол?</b></p>`,k:[{t:"Irregular verb puzzle",m:"match",f:()=>[["come","came"],["do","did"],["get","got"],["go","went"],["have","had"],["read","read"],["see","saw"],["think","thought"],["write","wrote"],["make","made"],["bring","brought"]]},{t:"Complete the sentences",m:"ty",f:ty([["We ___ (visit +) a museum last Saturday.","visited"],["My brother ___ (go +) to the park.","went"],["I ___ (have −) breakfast yesterday.","didn't have","did not have"],["They ___ (play +) football after school.","played"],["She ___ (write +) a letter to her friend.","wrote"],["We ___ (see −) the film last night.","didn't see","did not see"],["Tom ___ (think +) about the answer.","thought"],["___ you ___ (do) your homework? Напиши оба слова через пробел.","did do"]])}]},
+{s:"g",i:"🕰️",n:"used to",r:()=>`<p><b>used to + глагол</b> — привычки или состояния в прошлом, которые больше не актуальны.</p><div class="ex">I used to play tennis.<br>I didn’t use to like tea.<br>Did you use to walk to school?</div><p>После did / didn’t пишем <b>use to</b> без d. После used to — начальная форма глагола без окончания.</p>`,k:[{t:"Rules check",m:"mc",f:rules([["Used to описывает…","прошлые привычки и состояния","одно событие в прошлом"],["После didn't пишем…","use to","used to"],["После used to ставим…","начальную форму глагола","глагол с -ing"]])},{t:"Gap fill",m:"mc",f:mc([["I ___ live near the sea.","used to"],["She didn’t ___ drink coffee.","use to"],["Did they ___ play chess?","use to"],["There ___ be a cinema here.","used to"]],["used to","use to"])},{t:"Writing • Write the whole sentence",m:"ty",f:ty([["I / used to / live / in a small town. (+)","I used to live in a small town"],["She / use to / wear glasses. (−)","She didn't use to wear glasses","She did not use to wear glasses"],["you / use to / play basketball? (?)","Did you use to play basketball"],["There / used to / be / a park here. (+)","There used to be a park here"],["We / use to / watch TV every evening. (−)","We didn't use to watch TV every evening","We did not use to watch TV every evening"]])}]},
+{s:"g",i:"🔗",n:"because / because of",r:()=>`<p><b>because</b> + подлежащее и глагол.</p><div class="ex">I stayed home because I was ill.</div><p><b>because of</b> + существительное или именная группа.</p><div class="ex">I stayed home because of the rain.</div>`,k:[{t:"Choose the correct phrase",m:"mc",f:mc([["We stayed inside ___ the rain.","because of"],["I went to bed early ___ I was tired.","because"],["The game stopped ___ the snow.","because of"],["She was happy ___ she passed her test.","because"],["We were late ___ the traffic.","because of"],["He took an umbrella ___ it was raining.","because"]],["because","because of"])}]}
+];
+const PRAISE=[["🎉","Awesome!"],["🚀","Boom! Nailed it!"],["🦄","Magical!"],["🔥","You’re on fire!"],["🏆","Champion!"],["😎","Too easy for you!"],["🌟","Superstar!"],["🐲","Dragon power!"],["🕺","Epic move!"]];
+function praise(big){
+ xp+=10;streak++;const [e,m]=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+ const t=$("#toast");t.querySelector(".e").textContent=e;t.querySelector(".m").textContent=streak>=3?`${m} ×${streak} streak!`:m;
+ t.classList.add("show");setTimeout(()=>t.classList.remove("show"),big?1500:850);
+ const n=big?26:10;for(let i=0;i<n;i++){const c=document.createElement("div");c.className="cf";c.textContent=["🎉","⭐","✨","🎈","💜","🍀"][i%6];c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2500)}
+ stats();
+}
+function miss(){streak=0;stats()}
+function stats(){$("#xp").textContent=xp;$("#st").textContent=streak;$("#lv").textContent="Level "+(Math.floor(xp/100)+1);$("#bar").style.width=(xp%100)+"%"}
+let reviews=[];
+function task(k,idx,review=false){
+ const c=document.createElement("div");c.className="card";
+ const items=k.f();let done=0;const total=["ord","lifeorder"].includes(k.m)?1:items.length;
+ c.innerHTML=`<span class="step">Practice ${idx+1}</span><span class="prog"></span><h2>${k.t}</h2>`+(k.b?'<div class="bank">'+k.b.map(x=>`<span>${x}</span>`).join("")+"</div>":"");
+ const pr=c.querySelector(".prog"),upd=()=>{pr.textContent=done+"/"+total+(done===total?" ✅":"")};upd();
+ const fin=()=>{done++;upd();if(done===total)praise(true);else praise()};
+ if(k.m==="lifeorder"){
+ const order=sh(items); const list=document.createElement('div');list.className='lifeorder';const feedback=document.createElement('p');feedback.setAttribute('aria-live','polite');const check=document.createElement('button');check.className='go';check.textContent='Check order';let locked=false,drag=-1; c.insertAdjacentHTML('beforeend','<p class="hint">Расположи события от рождения до конца жизни. Перетаскивай карточки или используй стрелки ↑ ↓. Возможны разные правильные варианты.</p>');c.append(list,check,feedback);
+ const move=(from,to)=>{if(locked||from===to||from<0||to<0||to>=order.length)return;order.splice(to,0,order.splice(from,1)[0]);render();feedback.textContent=''};
+ function render(){list.replaceChildren();order.forEach((word,i)=>{const row=document.createElement('div');row.className='lifeitem';row.draggable=!locked;row.ondragstart=e=>{drag=i;e.dataTransfer.setData('text/plain',String(i))};row.ondragover=e=>e.preventDefault();row.ondrop=e=>{e.preventDefault();move(drag,i)};const label=document.createElement('span');label.textContent=(i+1)+'. '+(LIFE.find(x=>x[1]===word)?.[0]||'')+' '+word;row.append(label);[-1,1].forEach(d=>{const btn=document.createElement('button');btn.className='o move';btn.textContent=d<0?'↑':'↓';btn.setAttribute('aria-label',(d<0?'Выше: ':'Ниже: ')+word);btn.disabled=locked||i+d<0||i+d>=order.length;btn.onclick=()=>move(i,i+d);row.append(btn)});list.append(row)})}render();
+ check.onclick=()=>{const before=(a,b)=>order.indexOf(a)<order.indexOf(b);const valid=order[0]==='be born'&&order.at(-1)==='die'&&before('start school','leave school')&&before('leave school','go to university')&&before('start school','get a job')&&before('get a job','start work')&&before('start work','retire');if(valid){locked=true;render();check.disabled=true;feedback.textContent='✅ Great! This order is possible.';fin()}else{miss();feedback.textContent='Попробуй ещё раз: рождение — первое событие, школа начинается до её окончания, а работа — до выхода на пенсию.'}};
+ }else if(k.m==="match"){
+ const grid=document.createElement('div');grid.className='matchgrid';const left=document.createElement('div'),right=document.createElement('div');grid.append(left,right);c.append(grid);let selected=null;const wrong=new Set();
+ c.insertAdjacentHTML('beforeend',k.pictures?'<p class="hint">Нажми на картинку слева, затем на подходящую фразу справа.</p>':'<p class="hint">Нажми на глагол слева, затем на его форму справа.</p>');
+ const buttons=new Map();items.forEach(([a,b])=>{const el=document.createElement('button');el.className='o puzzle';el.textContent=a;if(k.pictures){el.style.fontSize='2rem';el.style.lineHeight='1.2'}el.onclick=()=>{if(selected)selected.el.classList.remove('selected');selected={a,b,el};el.classList.add('selected')};left.append(el);buttons.set(a,el)});
+ sh(items).forEach(([a,b])=>{const el=document.createElement('button');el.className='o puzzle';el.textContent=b;el.onclick=()=>{if(!selected)return;if(selected.b===b){selected.el.classList.remove('selected');selected.el.classList.add('ok');el.classList.add('ok');selected.el.disabled=el.disabled=true;selected=null;fin()}else{if(!review&&!wrong.has(selected.a)){wrong.add(selected.a);reviews.push({m:'mc',it:{q:k.pictures?'<div class="big">'+selected.a+'</div>':'<b>'+selected.a+'</b> → ___',a:selected.b,o:sh([selected.b,...sh(items.filter(x=>x[1]!==selected.b)).slice(0,3).map(x=>x[1])])}});updateReview()}el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),450);miss()}};right.append(el)});
+ }else if(k.m==="ord"){
+  const correct=items[0],pool=document.createElement("div"),ans=document.createElement("div");pool.className="pool";ans.className="ans";
+  c.insertAdjacentHTML("beforeend",'<p class="hint">Tap the phrases in order: first = most recent.</p>');c.append(ans,pool);
+  const mk=()=>{pool.innerHTML="";ans.innerHTML="";sh(correct).forEach(w=>{const b=document.createElement("button");b.className="o";b.textContent=w;b.onclick=()=>{ans.appendChild(b);b.onclick=null;if(ans.children.length===correct.length){const got=[...ans.children].map(x=>x.textContent);if(got.join("|")===correct.join("|")){ans.querySelectorAll(".o").forEach(x=>x.classList.add("ok"));fin()}else{ans.classList.add("bad");miss();setTimeout(mk,900)}}};pool.appendChild(b)})};mk();
+ }else items.forEach(it=>{
+  let recorded=false,attempts=0;const record=()=>{if(!review&&!recorded){recorded=true;reviews.push({m:k.m,it});updateReview()}};const q=document.createElement("div");q.className="q";q.innerHTML=`<div class="qt">${it.q}</div>`;
+  if(k.m==="mc"){const o=document.createElement("div");o.className="opts";it.o.forEach(x=>{const b=document.createElement("button");b.className="o";b.textContent=x;b.onclick=()=>{if(x===it.a){b.classList.add("ok");o.querySelectorAll("button").forEach(y=>y.disabled=true);fin()}else{b.classList.add("bad");b.disabled=true;record();miss()}};o.appendChild(b)});q.appendChild(o)}
+  else{const w=document.createElement("div");w.className="ty";w.innerHTML='<input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here…"><button class="go">Check</button>';const inp=w.querySelector("input"),go=w.querySelector("button");
+   const msg=document.createElement('div');msg.className='answerhint';msg.setAttribute('aria-live','polite');const chk=()=>{if(inp.disabled||!inp.value.trim())return;if(it.a.map(norm).includes(norm(inp.value))){inp.classList.remove("bad");inp.classList.add("ok");inp.disabled=true;go.disabled=true;msg.textContent="✅ Correct!";fin()}else{inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");record();miss();attempts++;msg.textContent=attempts>=2?"Correct answer: "+it.a[0]:"Try again!"}};
+   go.onclick=chk;inp.onkeydown=e=>{if(e.key==="Enter")chk()};q.append(w,msg)}
+  c.appendChild(q);
+ });
+ return c;
+}
+function updateReview(){const b=document.querySelector('#reviewBtn');if(b)b.textContent='🔁 Повторить ошибки ('+reviews.length+')'}
+function showReview(){if(!reviews.length)return;const batch=reviews.splice(0);const m=$('#main');m.innerHTML='<div class="card"><h2>🔁 Повторение ошибок</h2><p>Попробуй ещё раз!</p></div>';batch.forEach(({m:mode,it},i)=>m.appendChild(task({t:'Try again',m:mode,f:()=>[mode==='mc'?{...it,o:sh(it.o)}:it]},i,true)));updateReview();scrollTo(0,0)}
+function show(){
+ const list=T;if(cur>=list.length)cur=0;
+ $("#topics").innerHTML=list.map((t,i)=>`<button class="tp ${i===cur?"on":""}" data-i="${i}">${t.i} ${t.n}</button>`).join("");
+ const t=list[cur],m=$("#main");m.innerHTML="";
+ const r=document.createElement("div");r.className="card rem";r.innerHTML=`<span class="step">Remember</span><h2>${t.i} ${t.n}</h2>`+t.r();m.appendChild(r);
+ t.k.forEach((k,i)=>m.appendChild(task(k,i)));const nav=document.createElement('div');nav.className='card';const next=document.createElement('button');next.className='go';next.textContent=cur<list.length-1?'Next →':'Finish & review';next.onclick=()=>{if(cur<list.length-1){cur++;show()}else if(reviews.length){showReview()}else{next.textContent='🎉 Great work!'}scrollTo(0,0)};nav.append(next);m.append(nav);
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));sec=b.dataset.s;cur=0;show()});
+$("#topics").onclick=e=>{const b=e.target.closest(".tp");if(b){cur=+b.dataset.i;show();scrollTo({top:0,behavior:"smooth"})}};
+show();
+</script></body></html>
